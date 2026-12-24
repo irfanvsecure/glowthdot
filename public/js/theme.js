@@ -1413,6 +1413,7 @@
     '/hair-salons/': '/images/2026/08/salon-stylist-hair-color-service.jpg',
     '/ladies-salon-marketing/': '/images/2026/08/Spa-Wellness-Marketing.jpg'
   };
+  var INDUSTRY_ORDER = Object.keys(INDUSTRY_PHOTOS).map(function (k) { return INDUSTRY_PHOTOS[k]; });
   $all('.gt-sec--industries').forEach(function (sec) {
     var grid = sec.querySelector('.gt-grid--cards');
     if (!grid) return;
@@ -1425,7 +1426,8 @@
       n.setAttribute('aria-hidden', 'true');
       n.textContent = pad(i + 1);
       a.insertBefore(n, a.firstChild);
-      var src = INDUSTRY_PHOTOS[a.getAttribute('href')];
+      // by the card's link, or by its place in the row when the cards link elsewhere (e.g. all to the free audit)
+      var src = INDUSTRY_PHOTOS[a.getAttribute('href')] || INDUSTRY_ORDER[i % INDUSTRY_ORDER.length];
       if (src) {
         row.setAttribute('data-photo', src);
         var img = document.createElement('img');
