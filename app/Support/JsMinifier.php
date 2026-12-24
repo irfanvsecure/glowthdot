@@ -3,18 +3,24 @@
 namespace App\Support;
 
 /**
- * A deliberately conservative JavaScript minifier: drops comments, indentation, trailing spaces and
- * blank lines, and nothing else. Line breaks stay, so automatic semicolon insertion works exactly
- * as before, and strings, template literals and regular expressions are copied untouched.
+ * A conservative JavaScript minifier: drops comments and white space, and nothing else (no renaming).
+ * Strings, template literals and regular expressions are copied untouched. A space goes only where two
+ * words or operators would otherwise run together. A line break goes only where it could end a
+ * statement: lines are joined after a character that cannot end one ({ ( [ , ; = : ? & | and the like)
+ * or before one that cannot start one (} ) ] ,), so automatic semicolon insertion works as before.
  */
 class JsMinifier
 {
+    /** Part of the /js/min/ file names: a change here gives every script a new file */
+    public const VERSION = 2;
+
     public function minify(string $js): string
     {
         $out = '';
         $n = strlen($js);
         $i = 0;
-        $lineStart = true;   // only whitespace written since the last newline
+        $space = false;      // white space seen since the last character written
+        $newline = false;    // a line break seen since the last character written
         $last = '';          // last significant character written (for telling / from a regex)
         $lastWord = '';
 
@@ -35,11 +41,8 @@ class JsMinifier
                 $comment = substr($js, $i, $end === false ? $n - $i : $end + 2 - $i);
                 $i += strlen($comment);
                 // A comment that spanned lines still separates statements
-                if (str_contains($comment, "\n")) {
-                    $this->newline($out, $lineStart);
-                } elseif (! $lineStart && ! str_ends_with($out, ' ')) {
-                    $out .= ' ';
-                }
+                $newline = $newline || str_contains($comment, "\n");
+                $space = true;
 
                 continue;
             }
@@ -58,8 +61,8 @@ class JsMinifier
                     $i++;
                 }
                 $i++;
+                $this->gap($out, $c, $space, $newline);
                 $out .= substr($js, $start, $i - $start);
-                $lineStart = false;
                 $last = $c;
                 $lastWord = '';
 
@@ -90,8 +93,8 @@ class JsMinifier
                 while ($i < $n && ctype_alpha($js[$i])) {
                     $i++;
                 }
+                $this->gap($out, '/', $space, $newline);
                 $out .= substr($js, $start, $i - $start);
-                $lineStart = false;
                 $last = '/';
                 $lastWord = '';
 
@@ -100,39 +103,53 @@ class JsMinifier
 
             // Whitespace
             if ($c === "\n" || $c === "\r") {
-                $this->newline($out, $lineStart);
+                $newline = $space = true;
                 $i++;
 
                 continue;
             }
-            if ($c === ' ' || $c === "\t") {
-                if (! $lineStart && ! str_ends_with($out, ' ')) {
-                    $out .= ' ';
-                }
+            if ($c === ' ' || $c === "\t" || $c === "\f" || $c === "\v") {
+                $space = true;
                 $i++;
 
                 continue;
             }
 
+            $this->gap($out, $c, $space, $newline);
             $out .= $c;
-            $lineStart = false;
             $last = $c;
             $lastWord = (ctype_alnum($c) || $c === '_' || $c === '$') ? $lastWord.$c : '';
             $i++;
         }
 
-        $this->newline($out, $lineStart);
-
-        return $out;
+        return $out === '' ? '' : $out."\n";
     }
 
-    private function newline(string &$out, bool &$lineStart): void
+    /** What goes between the last character written and $next, after the white space seen since */
+    private function gap(string &$out, string $next, bool &$space, bool &$newline): void
     {
-        $out = rtrim($out, " \t");
-        if ($out !== '' && ! str_ends_with($out, "\n")) {
+        $prev = substr($out, -1);
+        if ($prev !== '' && $newline && ! str_contains('{([,;=:?&|<>*%^!~', $prev) && ! str_contains('})],', $next)) {
             $out .= "\n";
+        } elseif ($prev !== '' && $space && $this->needsSpace($prev, $next)) {
+            $out .= ' ';
         }
-        $lineStart = true;
+        $space = $newline = false;
+    }
+
+    /** Whether two characters with white space between them must keep a space */
+    private function needsSpace(string $prev, string $next): bool
+    {
+        $word = fn (string $c) => ctype_alnum($c) || $c === '_' || $c === '$' || ord($c) > 127;
+        if ($word($prev) && $word($next)) {
+            return true;
+        }
+        // Characters that would merge into something else: /x/ in y (flags), a / /re/ and a / *b (comments),
+        // a + +b, a - -b, 1 .x, a < !--b, a-- > b
+        return ($prev === '/' && ($word($next) || $next === '/' || $next === '*'))
+            || ($prev === $next && ($prev === '+' || $prev === '-'))
+            || ($next === '.' && ctype_digit($prev))
+            || ($prev === '<' && $next === '!') || ($prev === '-' && $next === '>');
     }
 
     /** Index just after the } that closes a ${ … } inside a template literal */

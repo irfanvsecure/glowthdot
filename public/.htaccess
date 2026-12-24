@@ -13,12 +13,12 @@
     # X-Forwarded-Proto covers hosts that terminate HTTPS at a proxy or CDN.
     RewriteCond %{HTTP_HOST} ^www\.glowthdot\.com$ [NC]
     RewriteCond %{REQUEST_URI} ^(?:/public(?=/))?(.*)$
-    RewriteRule ^ https://glowthdot.com%1 [L,R=301]
+    RewriteRule ^ https://glowthdot.com%1 [L,R=301,E=HSTS:1]
     RewriteCond %{HTTP_HOST} ^glowthdot\.com$ [NC]
     RewriteCond %{HTTPS} off
     RewriteCond %{HTTP:X-Forwarded-Proto} !https
     RewriteCond %{REQUEST_URI} ^(?:/public(?=/))?(.*)$
-    RewriteRule ^ https://glowthdot.com%1 [L,R=301]
+    RewriteRule ^ https://glowthdot.com%1 [L,R=301,E=HSTS:1]
 
     # Old WordPress upload URLs (still in Google and in shared links) live under /images/ now
     RewriteRule ^wp-content/uploads/(.+)$ /images/$1 [L,R=301]
@@ -60,6 +60,8 @@
 </IfModule>
 
 <IfModule mod_headers.c>
+    # HSTS on the www/http redirects too: they never reach Laravel (App\Http\Middleware\SecurityHeaders)
+    Header always set Strict-Transport-Security "max-age=31536000" env=HSTS
     # Caches must keep the WebP and original versions apart
     <FilesMatch "\.(jpe?g|png)$">
         Header append Vary Accept

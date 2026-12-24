@@ -38,7 +38,7 @@ class PageSpeed
                     return $m[0];
                 }
                 // /js/pages/home.js -> /js/min/pages/home.<hash>.js
-                $url = '/js/min/'.substr($m[3], 4, -3).'.'.substr(md5($m[3].'@'.filemtime($file)), 0, 12).'.js';
+                $url = '/js/min/'.substr($m[3], 4, -3).'.'.substr(md5($m[3].'@'.filemtime($file).'@'.JsMinifier::VERSION), 0, 12).'.js';
                 $target = public_path($url);
                 if (! is_file($target)) {
                     $js = (new JsMinifier)->minify((string) file_get_contents($file));

@@ -50,7 +50,14 @@ class SeoAuditFixesTest extends TestCase
     {
         $js = "// note\nvar a = 'x // not a comment'; /* block */\n  var re = /\\/\\*[a-z]+/g;\n\n  var t = `line1\n   line2`;\nreturn a\n";
         $out = (new JsMinifier)->minify($js);
-        $this->assertSame("var a = 'x // not a comment';\nvar re = /\\/\\*[a-z]+/g;\nvar t = `line1\n   line2`;\nreturn a\n", $out);
+        $this->assertSame("var a='x // not a comment';var re=/\\/\\*[a-z]+/g;var t=`line1\n   line2`;return a\n", $out);
+    }
+
+    public function test_minifier_keeps_what_ends_a_statement_and_what_would_merge(): void
+    {
+        $js = "if (a) {\n  b = c + +d - -e\n  f()\n}\nvar x = y\n(z)\nok = /r/ in o && 1 .toFixed(2) && a-- > 0 && p < !q\nreturn\nv\n";
+        $out = (new JsMinifier)->minify($js);
+        $this->assertSame("if(a){b=c+ +d- -e\nf()}\nvar x=y\n(z)\nok=/r/ in o&&1 .toFixed(2)&&a-- >0&&p< !q\nreturn\nv\n", $out);
     }
 
     public function test_archive_pages_past_the_last_redirect_to_the_archive(): void
