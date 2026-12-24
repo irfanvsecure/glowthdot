@@ -3441,16 +3441,12 @@ header.entry-header .entry-meta * { font-size: 13px !important; }
 /* Services slider (theme.js adds .gt-mq--on): the nine cards, each open and in its own colour, move in a loop;
    the pointer, keyboard focus or the button stops them. With reduced motion the row scrolls by hand. */
 .gt-mq--on .gt-mq {
-  /* inside the page width like every other section; the cards fade in and out at the sides */
+  /* inside the page width like every other section, with clean edges (no fade) */
   margin-inline: 0;
   padding: 10px 0 18px;
   overflow-x: auto;
 }
-.gt-mq--run .gt-mq {
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent);
-}
+.gt-mq--run .gt-mq { overflow: hidden; }
 section.gt-sec.gt-mq--on .gt-mq > .gt-grid--cards {
   display: flex;
   gap: 20px;
