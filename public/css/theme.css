@@ -960,8 +960,8 @@ section.gt-sec:nth-of-type(even):not(.gt-sec--ink):not(.gt-sec--hero) {
   gap: 26px;
   min-width: 0;
 }
-.gt-grid[style*="--n:5" i],
-.gt-grid[style*="--n:6" i] {
+.gt-grid.gt-n-5,
+.gt-grid.gt-n-6 {
   --cols: 3;
 }
 .gt-grid--split {
@@ -2355,8 +2355,8 @@ a.gt-ibox:hover .gt-ibox__ic svg {
 /* ============================================================ Responsive */
 @media (max-width: 1100px) {
   .gt-grid { --cols: min(var(--n, 3), 2); }
-  .gt-grid[style*="--n:5" i],
-  .gt-grid[style*="--n:6" i] { --cols: 2; }
+  .gt-grid.gt-n-5,
+  .gt-grid.gt-n-6 { --cols: 2; }
   .gt-grid--split,
   .gt-sec--hero .gt-grid--split,
   .gt-themed .gh-hero,
@@ -2381,8 +2381,8 @@ a.gt-ibox:hover .gt-ibox__ic svg {
 }
 @media (max-width: 680px) {
   .gt-grid,
-  .gt-grid[style*="--n:5" i],
-  .gt-grid[style*="--n:6" i] { --cols: 1; gap: 18px; }
+  .gt-grid.gt-n-5,
+  .gt-grid.gt-n-6 { --cols: 1; gap: 18px; }
   .gt-grid--cards > .gt-cell { padding: 24px 22px; }
   .gt-grid--cards > .gt-cell > .gt-media:first-child { margin: -24px -22px 6px; }
   .gt-cell.gt-has-bg { min-height: 280px; }
@@ -2443,11 +2443,11 @@ a.gt-ibox:hover .gt-ibox__ic svg {
 
 /* Five cards: three on top, two wide ones under them */
 @media (min-width: 1101px) {
-  .gt-grid[style*="--n:5" i] {
+  .gt-grid.gt-n-5 {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
-  .gt-grid[style*="--n:5" i] > .gt-cell { grid-column: span 2; }
-  .gt-grid[style*="--n:5" i] > .gt-cell:nth-child(n + 4) { grid-column: span 3; }
+  .gt-grid.gt-n-5 > .gt-cell { grid-column: span 2; }
+  .gt-grid.gt-n-5 > .gt-cell:nth-child(n + 4) { grid-column: span 3; }
 }
 
 /* Photo cards: the words sit at the bottom, over a dark fade */
@@ -7679,3 +7679,7 @@ section.gt-sec.gt-has-crumb { padding-top: 34px; }
 .gt-themed .lp.lp--service .gt-tl .lp-card__foot { font-size: clamp(19px, 1.6vw, 23px) !important; }
 @media (max-width: 760px) { .gt-themed .lp.lp--service .gt-tl { margin-top: 36px !important; } }
 .gt-themed .lp.lp--service .gt-tl > .lp-card > .lp-card__foot.lp-card__foot { margin-top: 0 !important; }
+
+/* Inline styles moved to classes (App\Support\PageSpeed::classesForInlineVars, the icon sprite) */
+.gt-sprite{position:absolute}
+.gt-n-1{--n:1}.gt-n-2{--n:2}.gt-n-3{--n:3}.gt-n-4{--n:4}.gt-n-5{--n:5}.gt-n-6{--n:6}.gt-n-7{--n:7}.gt-n-8{--n:8}.gt-n-9{--n:9}.gt-n-10{--n:10}.gt-n-11{--n:11}.gt-n-12{--n:12}

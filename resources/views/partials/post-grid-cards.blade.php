@@ -17,7 +17,7 @@
 @endif
 
 		<a class="x-post__read-more" href="{{ $post->url() }}" aria-label="Read more about {{ $post->title }}" tabindex="-1" >
-			Read More »		</a>
+			Read More<span class="screen-reader-text"> about {{ $post->title }}</span> »		</a>
 
 				</div>
 				</article>

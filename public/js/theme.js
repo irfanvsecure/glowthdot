@@ -820,7 +820,11 @@
       var pri = sl.querySelector('.gt-btn--primary');
       if (st.btn) { pri.href = st.btn.getAttribute('href'); pri.querySelector('span').textContent = st.btn.textContent.trim(); }
       else pri.parentNode.removeChild(pri);
-      sl.querySelector('.gt-btn--ghost').href = st.href;
+      var ghost = sl.querySelector('.gt-btn--ghost');
+      ghost.href = st.href;
+      // the link names the service it opens ("View More" alone tells search engines nothing)
+      var SERVICE_NAMES = { '/seo-for-beauty-salons-clinics/': 'SEO Services', '/google-ads-for-beauty/': 'Google Ads Services', '/ai-appointment-booking-bot/': 'AI Booking Bot' };
+      if (SERVICE_NAMES[st.href]) ghost.querySelector('span').textContent = 'Explore ' + SERVICE_NAMES[st.href];
       track.appendChild(sl);
       names.push(st.kicker);
     });
@@ -1433,7 +1437,8 @@
         var img = document.createElement('img');
         img.className = 'gt-ind__thumb';
         img.src = src;
-        img.alt = '';
+        var t = a.querySelector('.gt-ibox__t');
+        img.alt = t ? t.textContent.trim() + ' marketing' : '';
         img.loading = 'lazy';
         img.decoding = 'async';
         a.insertBefore(img, n.nextSibling);

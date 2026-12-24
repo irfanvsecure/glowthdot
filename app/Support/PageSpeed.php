@@ -21,7 +21,7 @@ class PageSpeed
         $head = $this->bundleStyles($head);
         $head = $this->preloadHeroImage($head, $body);
 
-        return $this->dropIndentation($this->minifyScripts($head.$close.$body));
+        return $this->dropIndentation($this->minifyScripts($head.$close.$this->classesForInlineVars($body)));
     }
 
     /**
@@ -175,6 +175,8 @@ class PageSpeed
             $css .= "\n";
         }
 
+        $css = $this->minifyCss($css);
+
         if (! is_dir(dirname($target)) && ! @mkdir(dirname($target), 0755, true) && ! is_dir(dirname($target))) {
             return false;
         }
@@ -182,6 +184,56 @@ class PageSpeed
         $tmp = $target.'.'.getmypid().'.tmp';
 
         return @file_put_contents($tmp, $css) !== false && @rename($tmp, $target);
+    }
+
+    /**
+     * A conservative CSS minifier for the bundle: comments (but the file markers), line breaks, indentation and the spaces
+     * around { } ; , > and ~ go, and the last ; before }. Strings and url() values are kept as they are.
+     * Spaces next to : are left alone, because in a selector ("a :hover") they change the meaning.
+     */
+    public function minifyCss(string $css): string
+    {
+        $keep = [];
+        $css = preg_replace_callback(
+            '#"(?:[^"\\\\\n]|\\\\.)*"|\'(?:[^\'\\\\\n]|\\\\.)*\'|url\(\s*[^)\'"\n]*\)#',
+            function ($m) use (&$keep) {
+                $keep[] = $m[0];
+
+                return "\x00".(count($keep) - 1)."\x00";
+            },
+            $css
+        ) ?? $css;
+        // comments go, except the short "/* /css/file.css */" markers that say where each part came from
+        $css = preg_replace('#/\*(?! /[^*\s]+\.css \*/).*?\*/#s', '', $css) ?? $css;
+        $css = preg_replace('#\s+#', ' ', $css) ?? $css;
+        $css = preg_replace('#\s*([{};,>~])\s*#', '$1', $css) ?? $css;
+        $css = str_replace(';}', '}', $css);
+        $css = preg_replace_callback("#\x00(\d+)\x00#", fn ($m) => $keep[(int) $m[1]], $css) ?? $css;
+
+        return trim($css)."\n";
+    }
+
+    /**
+     * Card grids carry their column count as style="--n:5"; a class (gt-n-5, in theme.css) does the
+     * same without an inline style. Only that exact attribute is changed.
+     */
+    private function classesForInlineVars(string $html): string
+    {
+        return preg_replace_callback(
+            '#<([a-z][a-z0-9]*)\b([^>]*?)\sstyle="--n:\s*(\d{1,2});?"([^>]*)>#i',
+            function ($m) {
+                $attrs = $m[2].$m[4];
+                $class = 'gt-n-'.(int) $m[3];
+                if (preg_match('#\sclass="([^"]*)"#', $attrs)) {
+                    $attrs = preg_replace('#\sclass="([^"]*)"#', ' class="$1 '.$class.'"', $attrs, 1);
+                } else {
+                    $attrs .= ' class="'.$class.'"';
+                }
+
+                return '<'.$m[1].$attrs.'>';
+            },
+            $html
+        ) ?? $html;
     }
 
     /**

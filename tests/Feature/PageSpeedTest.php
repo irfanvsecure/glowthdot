@@ -42,9 +42,36 @@ class PageSpeedTest extends TestCase
         sort($sorted);
         $this->assertSame($sorted, $order);
 
-        $this->assertStringContainsString("@font-face {\n  font-family: 'Inter'", $css);
+        $this->assertStringContainsString("@font-face{font-family: 'Inter'", $css);
+        // minified: no indentation or line breaks inside rules, no other comments
+        $this->assertStringNotContainsString("{\n", $css);
+        $this->assertDoesNotMatchRegularExpression('#/\*(?! /[^*\s]+\.css \*/)#', $css);
         // The phone-only base styles keep their media query
         $this->assertStringContainsString('@media (max-width:767px){', $css);
+    }
+
+    public function test_css_minifier_keeps_strings_urls_and_selector_spaces(): void
+    {
+        $css = (new \App\Support\PageSpeed)->minifyCss("/* note */\na :hover , b > c {\n  content: \"a  ;  b\";\n  background: url( 'x y.png' );\n  width: calc(100% - 2px);\n}\n");
+        $this->assertSame("a :hover,b>c{content: \"a  ;  b\";background: url( 'x y.png' );width: calc(100% - 2px)}\n", $css);
+    }
+
+    public function test_grid_counts_and_the_icon_sprite_have_no_inline_style(): void
+    {
+        $html = $this->get('/')->getContent();
+        $this->assertStringNotContainsString('style="--n:', $html);
+        $this->assertStringNotContainsString('style="position:absolute"', $html);
+        $out = (new \App\Support\PageSpeed)->optimize('<html><head></head><body><div class="gt-grid gt-grid--cards" style="--n:5"><p style="color:red">x</p></div><ul style="--n:3;"></ul></body></html>');
+        $this->assertStringContainsString('<div class="gt-grid gt-grid--cards gt-n-5">', $out);
+        $this->assertStringContainsString('<ul class="gt-n-3">', $out);
+        // other inline styles are left alone
+        $this->assertStringContainsString('<p style="color:red">', $out);
+    }
+
+    public function test_https_responses_send_hsts(): void
+    {
+        $this->get('https://localhost/')->assertHeader('Strict-Transport-Security', 'max-age=31536000');
+        $this->assertFalse($this->get('http://localhost/')->headers->has('Strict-Transport-Security'));
     }
 
     public function test_hero_image_and_fonts_are_requested_early(): void

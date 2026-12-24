@@ -41,7 +41,7 @@
 </head>
 <body class="{{ $bodyClass }} gt-body{{ $themed ? ' gt-themed' : '' }}">
 {{-- The menu and scroll-to-top arrow, drawn once and reused (<use href="#gl-arrow">) --}}
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="gl-arrow" viewBox="57 35.171 26 16.043"><path d="M57.5 38.193l12.5 12.5 12.5-12.5-2.5-2.5-10 10-10-10z"/></symbol></svg>
+<svg width="0" height="0" class="gt-sprite" aria-hidden="true" focusable="false"><symbol id="gl-arrow" viewBox="57 35.171 26 16.043"><path d="M57.5 38.193l12.5 12.5 12.5-12.5-2.5-2.5-10 10-10-10z"/></symbol></svg>
 <a class="skip-link screen-reader-text" href="#content">Skip to content</a>
 <div class="hf site" id="page">
 @include('partials.header')
