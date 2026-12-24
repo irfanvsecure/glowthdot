@@ -74,6 +74,20 @@ class PageSpeedTest extends TestCase
         $this->assertFalse($this->get('http://localhost/')->headers->has('Strict-Transport-Security'));
     }
 
+    public function test_google_tag_manager_follows_the_gtm_id_setting(): void
+    {
+        \App\Support\Settings::set('gtm_id', 'GTM-TEST123');
+        \App\Support\ContentVersion::bump();
+        $html = $this->get('/')->getContent();
+        $this->assertStringContainsString("'gtm.start'", $html);
+        $this->assertStringContainsString("'dataLayer','GTM-TEST123')", $html);
+        $this->assertStringContainsString('ns.html?id=GTM-TEST123', $html);
+
+        \App\Support\Settings::set('gtm_id', '"><script>bad');
+        \App\Support\ContentVersion::bump();
+        $this->assertStringNotContainsString('googletagmanager', $this->get('/')->getContent());
+    }
+
     public function test_hero_image_and_fonts_are_requested_early(): void
     {
         $head = $this->pageHead('/');

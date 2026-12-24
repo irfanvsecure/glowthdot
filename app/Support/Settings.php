@@ -27,6 +27,7 @@ class Settings
         'footer_columns' => 'Footer link columns: list of {"title", "links": [{"label", "url"}]}',
         'copyright' => 'Footer copyright line',
         'google_site_verification' => 'Google Search Console verification code',
+        'gtm_id' => 'Google Tag Manager container ID (GTM-XXXXXXX); empty: no tag manager',
         'robots_default' => 'robots meta of every indexable page',
         'robots_txt' => 'Contents of /robots.txt',
         'llms_txt' => 'Contents of /llms.txt (empty: built from the published pages and posts)',

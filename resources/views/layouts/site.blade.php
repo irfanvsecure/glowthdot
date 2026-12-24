@@ -3,6 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+@php($gtm = preg_match('/^GTM-[A-Z0-9]{4,12}$/', (string) setting('gtm_id')) ? setting('gtm_id') : null)
+@if ($gtm)
+{{-- Google Tag Manager (container ID: setting gtm_id) --}}
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','{{ $gtm }}');</script>
+@endif
 @php($themed = ($assets['theme'] ?? null) === 'gt')
 <link rel="preload" href="/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -40,6 +46,9 @@
 <link rel="stylesheet" href="{{ versioned('/css/theme.css') }}">
 </head>
 <body class="{{ $bodyClass }} gt-body{{ $themed ? ' gt-themed' : '' }}">
+@if ($gtm)
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ $gtm }}" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+@endif
 {{-- The menu and scroll-to-top arrow, drawn once and reused (<use href="#gl-arrow">) --}}
 <svg width="0" height="0" class="gt-sprite" aria-hidden="true" focusable="false"><symbol id="gl-arrow" viewBox="57 35.171 26 16.043"><path d="M57.5 38.193l12.5 12.5 12.5-12.5-2.5-2.5-10 10-10-10z"/></symbol></svg>
 <a class="skip-link screen-reader-text" href="#content">Skip to content</a>

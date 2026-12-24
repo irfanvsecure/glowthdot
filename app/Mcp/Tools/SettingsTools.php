@@ -31,6 +31,7 @@ class SettingsTools
             'value.*.links.*.label' => 'required|string|max:80', 'value.*.links.*.url' => 'required|string|max:300', 'value.*._classes' => 'nullable|array'],
         'copyright' => ['value' => 'required|string|max:300'],
         'google_site_verification' => ['value' => 'present|nullable|string|max:200'],
+        'gtm_id' => ['value' => ['present', 'nullable', 'regex:/^GTM-[A-Z0-9]{4,12}$/']],
         'robots_default' => ['value' => 'required|string|max:200'],
         'robots_txt' => ['value' => 'required|string|max:5000'],
         'llms_txt' => ['value' => 'present|nullable|string|max:20000'],
