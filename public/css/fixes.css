@@ -750,6 +750,10 @@ html.v2-js .v2-on-light {
     z-index: 1;
     background: inherit;
   }
+  /* the header cell keeps its dark fill: "inherit" left it see-through, white text on white */
+  .gd-table th:first-child {
+    background: #16041f;
+  }
   .gd-table td:first-child {
     background: #fff;
     min-width: 130px;

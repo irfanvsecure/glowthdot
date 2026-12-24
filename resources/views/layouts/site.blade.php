@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+@php($themed = ($assets['theme'] ?? null) === 'gt')
+<link rel="preload" href="/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 @if (setting('google_site_verification'))
 <meta name="google-site-verification" content="{{ setting('google_site_verification') }}">
 @endif
@@ -22,21 +23,25 @@
 <link rel="stylesheet" href="{{ versioned($file) }}">
 @endforeach
 <link rel="stylesheet" href="{{ versioned('/css/site.css') }}">
+@unless ($themed)
 <link rel="stylesheet" href="{{ versioned('/css/site-align.css') }}">
 @foreach ($assets['theme_styles'] ?? [] as $file)
 <link rel="stylesheet" href="{{ versioned($file) }}">
 @endforeach
 <link rel="stylesheet" href="{{ versioned('/css/v2.css') }}">
+@endunless
 @foreach ($assets['late_styles'] ?? [] as $file)
 <link rel="stylesheet" href="{{ versioned($file) }}">
 @endforeach
+@unless ($themed)
 <link rel="stylesheet" href="{{ versioned('/css/fixes.css') }}">
+@endunless
+{{-- The site theme (header, footer, and on rebuilt pages every section): last, so it wins --}}
+<link rel="stylesheet" href="{{ versioned('/css/theme.css') }}">
 </head>
-<body class="{{ $bodyClass }}">
+<body class="{{ $bodyClass }} gt-body{{ $themed ? ' gt-themed' : '' }}">
 {{-- The menu and scroll-to-top arrow, drawn once and reused (<use href="#gl-arrow">) --}}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="gl-arrow" viewBox="57 35.171 26 16.043"><path d="M57.5 38.193l12.5 12.5 12.5-12.5-2.5-2.5-10 10-10-10z"/></symbol></svg>
-{{-- Sets the desktop / mobile header classes before the header is drawn --}}
-<script src="{{ versioned('/js/header-breakpoint.js') }}"></script>
 <a class="skip-link screen-reader-text" href="#content">Skip to content</a>
 <div class="hf site" id="page">
 @include('partials.header')
@@ -54,5 +59,6 @@
 <script src="{{ versioned($file) }}" defer></script>
 @endforeach
 <script src="{{ versioned('/js/v2.js') }}" defer></script>
+<script src="{{ versioned('/js/theme.js') }}" defer></script>
 </body>
 </html>

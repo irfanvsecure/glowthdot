@@ -77,10 +77,9 @@
     // Rebuild sitelinks safely (textContent, no innerHTML)
     el.sl.textContent = "";
     ad.sitelinks.forEach(function (label) {
-      var a = document.createElement("a");
-      a.href = "#";
+      // A mock-up of an ad's sitelinks: labels, not links
+      var a = document.createElement("span");
       a.textContent = label;
-      a.addEventListener("click", function (e) { e.preventDefault(); });
       el.sl.appendChild(a);
     });
 

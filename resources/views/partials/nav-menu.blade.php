@@ -1,21 +1,18 @@
-{{-- One menu of the header: settings nav_menu. $mobile leaves out the items marked "mobile": false. --}}
-@php
-$arrow = <<<'SVG'
-<svg class="h-arrow-svg" viewBox="0 0 26 16.043" aria-hidden="true"><use href="#gl-arrow"/></svg>
-SVG;
-@endphp
+{{-- The header menu: settings nav_menu. On phones the items marked "mobile": false are hidden. --}}
 @foreach ($items as $item)
-@continue($mobile && ($item['mobile'] ?? true) === false)
 @php($kids = $item['children'] ?? [])
+@php($current = $item['url'] !== '/' && $on($item['url']) || $item['url'] === '/' && ! $kids && $on('/'))
 @if ($kids)
-<li @class(['nav-item', $item['class'] ?? null, 'nav-item-has-children', 'nav-current' => $item['url'] !== '/' && $on($item['url']), 'nav-current-ancestor' => $on(...array_column($kids, 'url'))])><a aria-expanded="false" href="{{ $item['url'] }}" class="nav-link" @if($item['url'] !== '/' && $on($item['url'])) aria-current="page" @endif>{{ $item['label'] }}<span role="button" class="dropdown-menu-toggle h-header-navigation-arrow" tabindex="0" aria-expanded="false" aria-label="Menu Toggle" aria-haspopup="true"><span class="h-icon icon-arrow">{!! $arrow !!}</span></span></a><button class="h-menu-toggle" aria-expanded="false" aria-label="Toggle Menu"><span class="h-icon icon-arrow">{!! $arrow !!}</span></button>
-<ul class="nav-sub">
+<li @class(['gt-menu__item', 'gt-menu__item--parent', $item['class'] ?? null, 'gt-desk-only' => ($item['mobile'] ?? true) === false, 'is-current' => $current || $on(...array_column($kids, 'url'))])>
+	<a href="{{ $item['url'] }}" class="gt-menu__link" @if($current) aria-current="page" @endif>{{ $item['label'] }}</a>
+	<button class="gt-menu__toggle" type="button" aria-expanded="false" aria-label="{{ $item['label'] }} menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+	<ul class="gt-sub">
 @foreach ($kids as $kid)
-	<li @class(['nav-item', 'nav-current' => $on($kid['url'])])><a href="{{ $kid['url'] }}" class="nav-link" @if($on($kid['url'])) aria-current="page" @endif><span class="h-icon icon-arrow">{!! $arrow !!}</span>{{ $kid['label'] }}</a></li>
+		<li><a href="{{ $kid['url'] }}" @if($on($kid['url'])) aria-current="page" @endif>{{ $kid['label'] }}</a></li>
 @endforeach
-</ul>
+	</ul>
 </li>
 @else
-<li @class(['nav-item', $item['class'] ?? null, 'nav-current' => $on($item['url'])])><a href="{{ $item['url'] }}" class="nav-link" @if($on($item['url'])) aria-current="page" @endif>{{ $item['label'] }}</a></li>
+<li @class(['gt-menu__item', $item['class'] ?? null, 'gt-desk-only' => ($item['mobile'] ?? true) === false, 'is-current' => $current])><a href="{{ $item['url'] }}" class="gt-menu__link" @if($current) aria-current="page" @endif>{{ $item['label'] }}</a></li>
 @endif
 @endforeach

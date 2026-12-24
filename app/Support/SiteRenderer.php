@@ -26,7 +26,9 @@ class SiteRenderer
         $path = self::normalize($path);
         $key = 'page:'.ContentVersion::get().':'.md5($path).($shot ? ':shot' : '');
 
-        if (! $shot && ($cached = Cache::get($key))) {
+        // A cached page whose combined stylesheet was deleted (clear_cache, a test run, a deploy) is built again,
+        // which writes the stylesheet anew; otherwise the page would be served without any styles
+        if (! $shot && ($cached = Cache::get($key)) && $this->bundleExists($cached['html'] ?? '')) {
             return $cached;
         }
 
@@ -82,6 +84,15 @@ class SiteRenderer
     {
         return Cache::rememberForever('hidden-paths:'.ContentVersion::get(),
             fn () => Page::where('status', 'hidden')->pluck('path')->all());
+    }
+
+    private function bundleExists(string $html): bool
+    {
+        if (! preg_match("#href=['\"](/css/bundle/[0-9a-f]+\\.css)['\"]#", $html, $m)) {
+            return true;
+        }
+
+        return is_file(public_path($m[1]));
     }
 
     private function build(string $path): ?array

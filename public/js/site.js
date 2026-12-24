@@ -55,7 +55,7 @@
     // Scroll to top
     var top = document.getElementById('h-scroll-top');
     if (top) {
-      var tick = function () { top.style.display = window.pageYOffset > 300 ? 'block' : 'none'; };
+      var tick = function () { top.style.display = window.pageYOffset > window.innerHeight ? 'block' : 'none'; };
       tick();
       window.addEventListener('scroll', tick, { passive: true });
       top.addEventListener('click', function (e) {

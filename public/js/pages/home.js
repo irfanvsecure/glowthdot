@@ -21,7 +21,7 @@ let percent=((val-min)/(max-min))*100;
 
 slider.style.background=
 
-`linear-gradient(to right,#7345ff 0%,#7345ff ${percent}%,#d9d9d9 ${percent}%,#d9d9d9 100%)`;
+`linear-gradient(to right,#ee2d7a 0%,#ee2d7a ${percent}%,#d9d9d9 ${percent}%,#d9d9d9 100%)`;
 
 }
 

@@ -25,8 +25,8 @@ addButtons.forEach((button, index) => {
     // Button state
     this.innerText = "Added ✓";
     this.disabled = true;
-    this.style.background = "#C6F432";
-    this.style.color = "#111";
+    this.style.background = "#EE2D7A";
+    this.style.color = "#fff";
     this.style.cursor = "default";
 
     // Add activity message

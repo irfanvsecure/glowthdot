@@ -26,9 +26,9 @@ class SettingsOpsToolsTest extends TestCase
         $this->assertStringContainsString('href="tel:+971501112233"', $html);
         $this->assertStringContainsString('mailto:hello@glowthdot.com', $html);
         $this->assertStringContainsString('href="https://wa.me/971501112233"', $html);
-        $this->assertStringContainsString('<div class="h-custom-button">Book a Call</div>', $html);
-        $this->assertSame(2, substr_count($html, '>Pricing</a>')); // desktop and mobile menus
-        $this->assertStringContainsString('<div class="topbar"><b>New</b> offer </div>', $html);
+        $this->assertStringContainsString('href="/contact-us/"><span>Book a Call</span></a>', $html);
+        $this->assertSame(1, substr_count($html, '>Pricing</a>')); // one menu, for desktop and phones
+        $this->assertStringContainsString('<div class="gt-topbar__in"><b>New</b> offer </div>', $html);
 
         $this->assertStringContainsString('email', $this->tool('update_settings', ['settings' => ['email' => 'not-an-email']], error: true)['error']);
         $this->assertStringContainsString('Unknown setting', $this->tool('update_settings', ['settings' => ['db_password' => 'x']], error: true)['error']);
@@ -40,7 +40,7 @@ class SettingsOpsToolsTest extends TestCase
         $cols[0]['links'][] = ['label' => 'Reviews', 'url' => '/reviews-reputation/'];
         $this->tool('update_settings', ['settings' => ['footer_columns' => $cols]]);
 
-        $this->get('/faq/')->assertSee('<span class="x-icon-list-text">Reviews</span>', false);
+        $this->get('/faq/')->assertSee('<li><a href="/reviews-reputation/">Reviews</a></li>', false);
     }
 
     public function test_trash_restore_purge_and_activity(): void

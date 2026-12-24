@@ -1,112 +1,35 @@
-<footer class="x x-2855 x-location-footer">
-			<div class="x-element k-4bf85f6 heroo c-flex c-con-boxed c-con c-parent" data-id="4bf85f6">
-					<div class="c-con-inner">
-		<div class="x-element k-d8e9641 c-con-full c-flex c-con c-child" data-id="d8e9641">
-		<div class="x-element k-4fb84de c-con-full c-flex c-con c-child" data-id="4fb84de">
-				<div class="x-element k-24098a3 w w-image" data-id="24098a3">
-																<a href="/">
-							<img loading="lazy" width="1024" height="272" src="/images/2026/07/glowth-logo-white-e1785237106441-1024x272.png" class="p-image-818" alt="Glowth" srcset="/images/2026/07/glowth-logo-white-e1785237106441-1024x272.png 1024w, /images/2026/07/glowth-logo-white-e1785237106441-300x80.png 300w, /images/2026/07/glowth-logo-white-e1785237106441-768x204.png 768w, /images/2026/07/glowth-logo-white-e1785237106441-1536x408.png 1536w, /images/2026/07/glowth-logo-white-e1785237106441.png 1650w" sizes="(max-width: 1024px) 100vw, 1024px" />								</a>
-															</div>
-				<div class="x-element k-23e682f w w-text-editor" data-id="23e682f">
-									{{ setting('footer_tagline') }}								</div>
-				</div>
+{{-- Site footer (styles: public/css/theme.css). Columns, tagline, contact details and copyright
+     come from settings: footer_columns, footer_tagline, phone, email, address, whatsapp, copyright. --}}
+<footer class="gt-footer">
+	<div class="gt-footer__in">
+		<div class="gt-footer__brand">
+			<a href="/" class="gt-footer__logo"><img loading="lazy" width="300" height="80" src="/images/2026/07/glowth-logo-white-e1785237106441-300x80.png" srcset="/images/2026/07/glowth-logo-white-e1785237106441-300x80.png 300w, /images/2026/07/glowth-logo-white-e1785237106441-768x204.png 768w" sizes="170px" alt="Glowth"></a>
+			<p class="gt-footer__tag">{{ setting('footer_tagline') }}</p>
+			@if (setting('whatsapp'))
+			<a class="gt-footer__wa" href="https://wa.me/{{ setting('whatsapp') }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.05 2a9.9 9.9 0 0 0-8.5 14.95L2 22l5.2-1.5A9.9 9.9 0 1 0 12.05 2zm5.42 12.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49 2.5 1.08 3 .87 3.57.82.57-.06 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35z"/></svg><span>Chat on WhatsApp</span></a>
+			@endif
+		</div>
 @foreach (setting('footer_columns', []) as $col)
-@php([$k1, $k2, $k3] = $col['_classes'] ?? ['k-8a7bcdf', 'k-a9cd138', 'k-93e93a5'])
-		<div class="x-element {{ $k1 }} c-con-full c-flex c-con c-child" data-id="{{ substr($k1, 2) }}">
-				<div class="x-element {{ $k2 }} w w-heading" data-id="{{ substr($k2, 2) }}">
-					<p class="x-heading-title x-size-default">{{ $col['title'] }}
-</p>				</div>
-				<div class="x-element {{ $k3 }} x-icon-list--layout-traditional x-list-item-link-full_width w w-icon-list" data-id="{{ substr($k3, 2) }}">
-							<ul class="x-icon-list-items">
+		<div class="gt-footer__col">
+			<p class="gt-footer__title">{{ $col['title'] }}</p>
+			<ul>
 @foreach ($col['links'] as $link)
-							<li class="x-icon-list-item">
-											<a href="{{ $link['url'] }}">
-
-											<span class="x-icon-list-text">{{ $link['label'] }}</span>
-											</a>
-									</li>
+				<li><a href="{{ $link['url'] }}">{{ $link['label'] }}</a></li>
 @endforeach
-						</ul>
-						</div>
-				</div>
+			</ul>
+		</div>
 @endforeach
-		<div class="x-element k-d7eb704 c-con-full c-flex c-con c-child" data-id="d7eb704">
-				<div class="x-element k-a43ba2f w w-heading" data-id="a43ba2f">
-					<p class="x-heading-title x-size-default">Contact Us</p>				</div>
-				<div class="x-element k-d77507e x-view-framed x-position-inline-start x-shape-circle x-mobile-position-block-start w w-icon-box" data-id="d77507e">
-							<div class="x-icon-box-wrapper">
-
-						<div class="x-icon-box-icon">
-				<a href="tel:{{ setting('phone') }}" class="x-icon" tabindex="-1" aria-label="Phone Number">
-				<svg aria-hidden="true" class="c-font-icon-svg c-fas-phone-alt" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M497.39 361.8l-112-48a24 24 0 0 0-28 6.9l-49.6 60.6A370.66 370.66 0 0 1 130.6 204.11l60.6-49.6a23.94 23.94 0 0 0 6.9-28l-48-112A24.16 24.16 0 0 0 122.6.61l-104 24A24 24 0 0 0 0 48c0 256.5 207.9 464 464 464a24 24 0 0 0 23.4-18.6l24-104a24.29 24.29 0 0 0-14.01-27.6z"></path></svg>				</a>
-			</div>
-
-						<div class="x-icon-box-content">
-
-									<p class="x-icon-box-title">
-						<a href="tel:{{ setting('phone') }}" >
-							Phone Number						</a>
-					</p>
-
-									<p class="x-icon-box-description">
-						{{ setting('phone') }}					</p>
-
-			</div>
-
+		<div class="gt-footer__col gt-footer__contact">
+			<p class="gt-footer__title">Contact Us</p>
+			<ul>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span><small>Phone Number</small><a href="tel:{{ setting('phone') }}">{{ setting('phone') }}</a></span></li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm8 7.2L4.8 7v10.2h14.4V7z"/></svg><span><small>Email</small><a href="mailto:{{ strtolower(setting('email')) }}">{{ strtolower(setting('email')) }}</a></span></li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span><small>Office</small>{{ setting('address') }}</span></li>
+			</ul>
 		</div>
-						</div>
-				<div class="x-element k-74121e2 x-view-framed x-position-inline-start x-shape-circle x-mobile-position-block-start w w-icon-box" data-id="74121e2">
-							<div class="x-icon-box-wrapper">
-
-						<div class="x-icon-box-icon">
-				<a href="mailto:{{ setting('email') }}" class="x-icon" tabindex="-1" aria-label="Email">
-				<svg aria-hidden="true" class="c-font-icon-svg c-fas-envelope" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M502.3 190.8c3.9-3.1 9.7-.2 9.7 4.7V400c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V195.6c0-5 5.7-7.8 9.7-4.7 22.4 17.4 52.1 39.5 154.1 113.6 21.1 15.4 56.7 47.8 92.2 47.6 35.7.3 72-32.8 92.3-47.6 102-74.1 131.6-96.3 154-113.7zM256 320c23.2.4 56.6-29.2 73.4-41.4 132.7-96.3 142.8-104.7 173.4-128.7 5.8-4.5 9.2-11.5 9.2-18.9v-19c0-26.5-21.5-48-48-48H48C21.5 64 0 85.5 0 112v19c0 7.4 3.4 14.3 9.2 18.9 30.6 23.9 40.7 32.4 173.4 128.7 16.8 12.2 50.2 41.8 73.4 41.4z"></path></svg>				</a>
-			</div>
-
-						<div class="x-icon-box-content">
-
-									<p class="x-icon-box-title">
-						<a href="mailto:{{ setting('email') }}" >
-							Email						</a>
-					</p>
-
-									<p class="x-icon-box-description">
-						{{ setting('email') }}					</p>
-
-			</div>
-
-		</div>
-						</div>
-				<div class="x-element k-e198ef9 x-view-framed x-position-inline-start x-shape-circle x-mobile-position-block-start w w-icon-box" data-id="e198ef9">
-							<div class="x-icon-box-wrapper">
-
-						<div class="x-icon-box-icon">
-				<span  class="x-icon">
-				<svg aria-hidden="true" class="c-font-icon-svg c-fas-map-marker-alt" viewBox="0 0 384 512" xmlns="http://www.w3.org/2000/svg"><path d="M172.268 501.67C26.97 291.031 0 269.413 0 192 0 85.961 85.961 0 192 0s192 85.961 192 192c0 77.413-26.97 99.031-172.268 309.67-9.535 13.774-29.93 13.773-39.464 0zM192 272c44.183 0 80-35.817 80-80s-35.817-80-80-80-80 35.817-80 80 35.817 80 80 80z"></path></svg>				</span>
-			</div>
-
-						<div class="x-icon-box-content">
-
-									<p class="x-icon-box-title">
-						<span  >
-							Office						</span>
-					</p>
-
-									<p class="x-icon-box-description">
-						{{ setting('address') }}
-
-					</p>
-
-			</div>
-
-		</div>
-						</div>
-				</div>
-				</div>
-		<div class="x-element k-9d6eee6 c-con-full c-flex c-con c-child" data-id="9d6eee6">
-				<div class="x-element k-e15668a w w-text-editor" data-id="e15668a">
-									{{ setting('copyright') }}								</div>
-				</div>
-					</div>
-				</div>
-				</footer>
+	</div>
+	<div class="gt-footer__bar">
+		<p>{{ setting('copyright') }}</p>
+		<p class="gt-footer__legal"><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-of-service/">Terms of Service</a><a href="/contact-us/">Contact</a></p>
+	</div>
+</footer>

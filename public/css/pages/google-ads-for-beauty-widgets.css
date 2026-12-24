@@ -80,7 +80,7 @@
     grid-template-columns:1fr 1fr;
     gap:10px;
     margin-top:16px;}
-.sl a{display:block;
+.sl a,.sl span{display:block;
     text-align:center;
     padding:11px 12px;
     font-size:13.5px;

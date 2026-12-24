@@ -16,6 +16,35 @@
   white-space: nowrap;
 }
 
+/* Emoji used as interface icons: line icons in the brand pink (App\Support\Emoji) */
+.emoji--ic {
+  color: #d81b60;
+}
+.emoji--ic svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.emoji--star {
+  color: #f5a623;
+}
+.emoji--star svg {
+  fill: currentColor;
+}
+.emoji--check {
+  color: #1f9d55;
+}
+/* On dark grounds the icons take a lighter pink */
+:is(.gt-sec--ink, .gt-topbar, .topbar, [class*="top-bar"], [class*="topbar"], .v2-sec--dark) .emoji--ic:not(.emoji--star):not(.emoji--check) {
+  color: #ff8fb8;
+}
+
 /* ----- Background slideshow (sections with data-slideshow) ----- */
 /* Under the section's colour overlay (its ::before / ::after) and its content */
 [data-slideshow] {

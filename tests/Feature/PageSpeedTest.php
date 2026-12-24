@@ -53,19 +53,19 @@ class PageSpeedTest extends TestCase
         $bundle = strpos($head, 'glowth-bundle-css');
 
         $hero = strpos($head, '<link rel="preload" href="/images/2026/07/photo-1522337660859-02fbefca4702.jpg" as="image" fetchpriority="high">');
-        $font = strpos($head, '<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>');
+        $font = strpos($head, '<link rel="preload" href="/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>');
         $this->assertNotFalse($hero);
         $this->assertNotFalse($font);
         $this->assertLessThan($bundle, $hero);
         $this->assertLessThan($bundle, $font);
-        $this->assertFileExists(public_path('/fonts/inter-latin.woff2'));
+        $this->assertFileExists(public_path('/fonts/playfair-latin.woff2'));
     }
 
     public function test_logo_offers_only_1x_and_2x_files(): void
     {
         $html = $this->get('/')->getContent();
 
-        preg_match('#<img[^>]*class="logo"[^>]*srcset="([^"]+)"#', $html, $m);
+        preg_match('#class="gt-logo"[^>]*><img[^>]*srcset="([^"]+)"#', $html, $m);
         $this->assertSame(
             '/images/2026/07/cropped-glowth-logo-transparent-205x48.png 205w, /images/2026/07/cropped-glowth-logo-transparent-410x95.png 410w',
             $m[1]

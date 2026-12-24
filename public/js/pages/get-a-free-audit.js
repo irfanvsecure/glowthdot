@@ -230,7 +230,7 @@ ${answers.name}`
 function fireConfetti(){
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const colors=['#FF2E7E','#7C3AED','#C6F432','#2EE6D6','#fff'];
+    const colors=['#EE2D7A','#C9195F','#FF8FB8','#FFEFF2','#fff'];
 
     for(let i=0;i<70;i++){
         const c=document.createElement('div');

@@ -46,8 +46,7 @@ class HiddenPagesTest extends TestCase
 
         $this->assertGreaterThanOrEqual(10, substr_count($html, 'href="/get-a-free-audit/"'));
         // The footer "Industries" column stays, its links go to the audit too
-        $this->assertStringContainsString('k-25d4237', $html);
-        $this->assertStringNotContainsString('25d4237{display:none', $html);
+        $this->assertStringContainsString('<p class="gt-footer__title">Industries</p>', $html);
     }
 
     public function test_visible_pages_stay_indexable(): void
