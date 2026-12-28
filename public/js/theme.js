@@ -938,7 +938,9 @@
     document.addEventListener('visibilitychange', function () { if (document.hidden) pause(); else play(); });
   })();
 
-  // ----- Services: every card open, in a slider that keeps moving (paused under the pointer, on focus or by the button) -----
+  // ----- Services: every card open, in a slider of whole cards (1 on phones up to 4 on wide screens; never one cut
+  // in half at the edge). It swipes, has arrows and dots, and moves on by itself while it is on screen, except under
+  // the pointer, with keyboard focus inside, for a while after the visitor used it, or when paused. -----
   $all('.gt-sec--services').forEach(function (sec) {
     var grid = sec.querySelector('.gt-grid--cards');
     if (!grid || grid.parentNode.classList.contains('gt-mq')) return;
@@ -958,35 +960,91 @@
     grid.parentNode.insertBefore(view, grid);
     view.appendChild(grid);
     sec.classList.add('gt-mq--on');
-    if (reduce) return; // a row that scrolls by hand, nothing moves by itself
-    // a second set of the cards makes the loop seamless; it is for the eye only
-    cells.forEach(function (cell) {
-      var c = cell.cloneNode(true);
-      c.setAttribute('aria-hidden', 'true');
-      c.classList.add('gt-mq__clone');
-      $all('a, button, [tabindex]', c).forEach(function (a) { a.setAttribute('tabindex', '-1'); });
-      $all('[id]', c).forEach(function (e) { e.removeAttribute('id'); });
-      // the copy's titles are not headings: the page keeps one of each
-      $all('h1, h2, h3, h4', c).forEach(function (h) {
-        var p = document.createElement('p');
-        p.className = h.className;
-        p.innerHTML = h.innerHTML;
-        h.parentNode.replaceChild(p, h);
+
+    var arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+    var nav = document.createElement('div');
+    nav.className = 'gt-mq__nav';
+    nav.innerHTML = '<button type="button" class="gt-mq__arrow" aria-label="Previous services">' + arrow + '</button>' +
+      '<div class="gt-mq__dots"></div>' +
+      '<button type="button" class="gt-mq__arrow gt-mq__arrow--next" aria-label="Next services">' + arrow + '</button>' +
+      (reduce ? '' : '<button type="button" class="gt-mq__toggle" aria-pressed="false" aria-label="Pause the services slider"><span class="gt-mq__ic" aria-hidden="true"></span></button>');
+    view.parentNode.insertBefore(nav, view.nextSibling);
+    var dotsBox = nav.querySelector('.gt-mq__dots');
+    var dots = [], step = 1, at = 0;
+    var paused = false, over = false, inView = false, heldUntil = 0;
+
+    function measure() {
+      var gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
+      step = cells[0].getBoundingClientRect().width + gap;
+      var per = Math.max(1, Math.round((view.clientWidth + gap) / step));
+      var pages = cells.length - per + 1;
+      if (dots.length !== pages) {
+        dotsBox.innerHTML = '';
+        dots = [];
+        for (var i = 0; i < pages; i++) {
+          var d = document.createElement('button');
+          d.type = 'button';
+          d.className = 'gt-mq__dot';
+          d.setAttribute('aria-label', 'Show service ' + (i + 1));
+          d.addEventListener('click', go.bind(null, i, true));
+          dotsBox.appendChild(d);
+          dots.push(d);
+        }
+      }
+      sync();
+    }
+    function sync() {
+      at = Math.max(0, Math.min(dots.length - 1, Math.round(view.scrollLeft / step)));
+      dots.forEach(function (d, i) {
+        d.classList.toggle('is-on', i === at);
+        d.setAttribute('aria-current', i === at ? 'true' : 'false');
       });
-      grid.appendChild(c);
+    }
+    function hold() { heldUntil = Date.now() + 9000; }
+    function go(i, byVisitor) {
+      var pages = dots.length;
+      i = ((i % pages) + pages) % pages;
+      at = i; // a second quick click counts from here, not from where the scroll still is
+      view.scrollTo({ left: i * step, behavior: reduce ? 'auto' : 'smooth' });
+      if (byVisitor) hold();
+    }
+    var arrows = $all('.gt-mq__arrow', nav);
+    arrows[0].addEventListener('click', function () { go(at - 1, true); });
+    arrows[1].addEventListener('click', function () { go(at + 1, true); });
+
+    var queued = false;
+    view.addEventListener('scroll', function () {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; sync(); });
+    }, { passive: true });
+    ['pointerdown', 'wheel', 'touchstart'].forEach(function (t) { view.addEventListener(t, hold, { passive: true }); });
+    view.addEventListener('mouseenter', function () { over = true; });
+    view.addEventListener('mouseleave', function () { over = false; });
+    var resizeQueued = false;
+    window.addEventListener('resize', function () {
+      if (resizeQueued) return;
+      resizeQueued = true;
+      requestAnimationFrame(function () { resizeQueued = false; measure(); });
     });
-    sec.classList.add('gt-mq--run');
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'gt-mq__toggle';
-    btn.setAttribute('aria-pressed', 'false');
-    btn.innerHTML = '<span class="gt-mq__ic" aria-hidden="true"></span><span class="gt-mq__lbl">Pause slider</span>';
+    measure();
+
+    if (reduce) return; // nothing moves by itself; swipe, arrows and dots still work
+    var btn = nav.querySelector('.gt-mq__toggle');
     btn.addEventListener('click', function () {
-      var paused = sec.classList.toggle('gt-mq--paused');
+      paused = !paused;
+      sec.classList.toggle('gt-mq--paused', paused);
       btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
-      btn.querySelector('.gt-mq__lbl').textContent = paused ? 'Play slider' : 'Pause slider';
+      btn.setAttribute('aria-label', (paused ? 'Play' : 'Pause') + ' the services slider');
     });
-    view.parentNode.insertBefore(btn, view.nextSibling);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { inView = es[0].isIntersecting; }, { threshold: 0.4 }).observe(view);
+    } else inView = true;
+    setInterval(function () {
+      if (paused || over || !inView || document.hidden || Date.now() < heldUntil) return;
+      if (view.contains(document.activeElement) || nav.contains(document.activeElement)) return;
+      go(at + 1, false);
+    }, 4500);
   });
 
   // ----- Find your fix: the five problems become a file of coloured index cards; a tab lifts its card out of the

@@ -3030,11 +3030,11 @@ body.gt-body:not(.gt-themed) #content .entry-meta a:hover {
 .gt-body .wa-float__text {
   color: var(--gt-ink-2) !important;
 }
-/* Scroll-to-top on the left so it never stacks on the WhatsApp button */
+/* Scroll-to-top on the right, just above the WhatsApp button and centred on its icon */
 .gt-body #h-scroll-top {
-  right: auto;
-  left: 20px;
-  bottom: 20px;
+  right: 26px !important;
+  left: auto !important;
+  bottom: 90px !important;
 }
 @media (max-width: 640px) {
   /* Room under the footer so the last line is never under the floating buttons */
@@ -3163,7 +3163,7 @@ body > svg[width="0"] { width: 0 !important; height: 0 !important; overflow: hid
 @media (max-width: 400px) {
   .gt-body .wa-float { right: 12px; bottom: 12px; padding: 4px; min-height: 48px; }
   .gt-body .wa-float__icon { width: 40px; height: 40px; }
-  .gt-body #h-scroll-top { left: 12px; bottom: 12px; }
+  .gt-body #h-scroll-top { right: 13px !important; bottom: 72px !important; }
 }
 /* Pink on dark: the soft pink (9:1 on ink); the deep pink is for light backgrounds */
 .gt-themed .quiz-sec .kicker { color: var(--gt-pink-soft); }
@@ -3438,32 +3438,34 @@ header.entry-header .entry-meta * { font-size: 13px !important; }
 /* Closing call to action: buttons that lean towards the pointer */
 .gt-magnet { transition: transform 0.35s var(--gt-ease), background 0.3s, color 0.3s, box-shadow 0.3s; will-change: transform; }
 
-/* Services slider (theme.js adds .gt-mq--on): the nine cards, each open and in its own colour, move in a loop;
-   the pointer, keyboard focus or the button stops them. With reduced motion the row scrolls by hand. */
+/* Services slider (theme.js adds .gt-mq--on): the nine cards, each open and in its own colour, in a row of whole
+   cards (4 / 3 / 2 / 1 by screen width) that swipes and snaps card by card; arrows, dots and a pause button below. */
 .gt-mq--on .gt-mq {
-  /* inside the page width like every other section, with clean edges (no fade) */
   margin-inline: 0;
   padding: 10px 0 18px;
   overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
 }
-.gt-mq--run .gt-mq { overflow: hidden; }
+.gt-mq--on .gt-mq::-webkit-scrollbar { display: none; }
 section.gt-sec.gt-mq--on .gt-mq > .gt-grid--cards {
+  --per: 4;
   display: flex;
   gap: 20px;
-  width: max-content;
+  width: auto;
   padding-inline: 0;
 }
-.gt-mq--run .gt-mq > .gt-grid--cards { animation: gt-mq 54s linear infinite; }
-.gt-mq--run .gt-mq:hover > .gt-grid--cards,
-.gt-mq--run .gt-mq:focus-within > .gt-grid--cards,
-.gt-mq--paused .gt-mq > .gt-grid--cards { animation-play-state: paused; }
-@keyframes gt-mq { to { transform: translateX(calc(-50% - 10px)); } }
+@media (max-width: 1240px) { section.gt-sec.gt-mq--on .gt-mq > .gt-grid--cards { --per: 3; } }
+@media (max-width: 960px) { section.gt-sec.gt-mq--on .gt-mq > .gt-grid--cards { --per: 2; } }
+@media (max-width: 600px) { section.gt-sec.gt-mq--on .gt-mq > .gt-grid--cards { --per: 1; } }
 
 section.gt-sec.gt-mq--on .gt-grid--cards > .gt-cell {
   --bg: #1c1417; --fg: #fff; --sub: rgba(255, 255, 255, 0.8); --ic: rgba(255, 255, 255, 0.12); --icf: var(--gt-pink-soft);
   --btn: #fff; --btnf: var(--gt-ink);
-  flex: none;
-  width: 290px;
+  flex: 0 0 calc((100% - (var(--per) - 1) * 20px) / var(--per));
+  width: auto;
+  scroll-snap-align: start;
   gap: 14px;
   padding: 26px 24px 24px;
   border: 0;
@@ -3501,27 +3503,67 @@ section.gt-sec.gt-mq--on .gt-grid--cards > .gt-cell .gt-btn {
 }
 section.gt-sec.gt-mq--on .gt-grid--cards > .gt-cell .gt-btn:hover { transform: translateX(3px); }
 
-.gt-mq__toggle {
+.gt-mq__nav {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  margin: 4px auto 0;
-  padding: 0 20px;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 6px;
+}
+.gt-mq__arrow,
+.gt-mq__toggle {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border: 1px solid var(--gt-line);
-  border-radius: 999px;
+  border-radius: 50%;
   background: #fff;
   color: var(--gt-ink);
-  font: 700 14px var(--gt-sans);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.gt-mq__arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.gt-mq__arrow--next svg { transform: scaleX(-1); }
+.gt-mq__arrow:hover,
+.gt-mq__toggle:hover { border-color: var(--gt-pink); color: var(--gt-pink); }
+.gt-mq__arrow:focus-visible,
+.gt-mq__toggle:focus-visible,
+.gt-mq__dot:focus-visible { outline: 2px solid var(--gt-pink); outline-offset: 3px; }
+.gt-mq__dots { display: flex; align-items: center; gap: 4px; }
+.gt-mq__dot {
+  position: relative;
+  width: 22px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
   cursor: pointer;
 }
-.gt-mq__toggle:hover { border-color: var(--gt-pink); color: var(--gt-pink); }
-.gt-mq__toggle:focus-visible { outline: 2px solid var(--gt-pink); outline-offset: 3px; }
+.gt-mq__dot::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #e8cfd8;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s var(--gt-ease), background 0.3s;
+}
+.gt-mq__dot.is-on { width: 34px; }
+.gt-mq__dot.is-on::before { width: 26px; background: var(--gt-pink); }
 .gt-mq__ic { width: 10px; height: 12px; border-inline: 3px solid currentColor; }
-.gt-mq--paused .gt-mq__ic { width: 0; height: 0; border: 0; border-left: 10px solid currentColor; border-block: 6px solid transparent; }
+.gt-mq--paused .gt-mq__ic { width: 0; height: 0; margin-left: 3px; border: 0; border-left: 10px solid currentColor; border-block: 6px solid transparent; }
 @media (max-width: 680px) {
-  section.gt-sec.gt-mq--on .gt-grid--cards > .gt-cell { width: 256px; padding: 22px 20px 20px; }
-  .gt-mq--run .gt-mq > .gt-grid--cards { animation-duration: 46s; }
+  section.gt-sec.gt-mq--on .gt-grid--cards > .gt-cell { padding: 22px 20px 20px; }
+  .gt-mq__nav { gap: 8px; }
+  .gt-mq__dot { width: 16px; }
+  .gt-mq__dot.is-on { width: 30px; }
 }
 
 /* ===================================================== Home: more section looks (Dec 2026, round 2) */
