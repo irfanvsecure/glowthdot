@@ -20,6 +20,7 @@ class PageSpeed
 
         $head = $this->bundleStyles($head);
         $head = $this->preloadHeroImage($head, $body);
+        $body = $this->earlyHeroPhoto($body);
 
         return $this->dropIndentation($this->minifyScripts($head.$close.$this->classesForInlineVars($body)));
     }
@@ -257,6 +258,26 @@ class PageSpeed
             },
             $css
         ) ?? $css;
+    }
+
+    /**
+     * The home hero's first photo is in the page itself, where theme.js would put it (.gh-bg), instead of waiting
+     * for the scripts: it is the largest thing on the first screen (LCP). theme.js removes it once its own slideshow
+     * is in place.
+     */
+    private function earlyHeroPhoto(string $body): string
+    {
+        if (! preg_match('#<(?:section|div)\b[^>]*\bid="bg"[^>]*\sdata-slideshow="\[&quot;([^&]+)&quot;[^>]*>#', $body, $m, PREG_OFFSET_CAPTURE)) {
+            return $body;
+        }
+        $url = str_replace('\/', '/', $m[1][0]);
+        if (! preg_match('#^/[\w./-]+\.(?:jpe?g|png|webp)$#i', $url)) {
+            return $body;
+        }
+        $at = $m[0][1] + strlen($m[0][0]);
+        return substr($body, 0, $at)
+            .'<div class="gh-bg gh-bg--early" aria-hidden="true"><div class="slideshow__slide is-on"><img src="'.$url.'" alt="" fetchpriority="high"></div></div>'
+            .substr($body, $at);
     }
 
     /**

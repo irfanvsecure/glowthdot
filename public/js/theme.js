@@ -867,6 +867,8 @@
       oldShow.parentNode.removeChild(oldShow);
       show.classList.add('gh-bg');
       sec.insertBefore(show, sec.firstChild);
+      // the first photo the server put in the page (App\Support\PageSpeed::earlyHeroPhoto) has done its job
+      $all(':scope > .gh-bg--early', sec).forEach(function (el) { el.parentNode.removeChild(el); });
       sec.classList.add('gh-bgmode');
       photos = $all('.slideshow__slide', show);
     }

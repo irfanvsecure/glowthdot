@@ -121,6 +121,13 @@ class PageSpeedTest extends TestCase
         $this->assertFileExists(public_path('/fonts/playfair-latin.woff2'));
     }
 
+    public function test_home_hero_photo_is_in_the_page_before_scripts_run(): void
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+        $this->assertMatchesRegularExpression('#id="bg"[^>]*>\s*<div class="gh-bg gh-bg--early" aria-hidden="true"><div class="slideshow__slide is-on"><img src="/images/2026/07/photo-1522337660859-02fbefca4702.jpg" alt="" fetchpriority="high"></div></div>#', $html);
+        $this->assertStringNotContainsString('gh-bg--early', $this->get('/about-us/')->getContent());
+    }
+
     public function test_logo_offers_only_1x_and_2x_files(): void
     {
         $html = $this->get('/')->getContent();

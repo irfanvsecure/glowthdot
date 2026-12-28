@@ -4666,10 +4666,10 @@ section.gt-sec.gt-ind--panels .gt-grid--cards > .gt-cell.is-open { flex-grow: 3.
   .gt-ind--panels .gt-cell:not(.is-open) .gt-ibox__t { display: inline-block; width: auto; margin: 0 auto; }
 }
 
-/* ============================================ Home hero: arch photo beside the audit card (theme.js .gt-hero2) */
+/* ============================================ Home hero: arch photo beside the audit card (theme.js [data-slideshow]) */
 /* The photos no longer sit faded behind the whole hero: they are in one arch frame, so the text sits on a clean
    blush ground. The audit card stands in front of the arch, the notes and a turning badge around it. */
-#bg.gt-hero2 {
+#bg[data-slideshow] {
   padding: clamp(40px, 5vw, 76px) 0 clamp(56px, 6vw, 92px);
   /* Quiet ground: plain white fading to a soft warm grey, so the photo, the card and the pink words are what catch the eye */
   background:
@@ -4677,19 +4677,19 @@ section.gt-sec.gt-ind--panels .gt-grid--cards > .gt-cell.is-open { flex-grow: 3.
     linear-gradient(180deg, #ffffff 0%, #fcfaf9 100%);
   border-bottom: 1px solid #f1ebe8;
 }
-#bg.gt-hero2::after {
+#bg[data-slideshow]::after {
   display: none;
 }
-#bg.gt-hero2::before {
+#bg[data-slideshow]::before {
   display: none;
 }
-#bg.gt-hero2 .gh-hero {
+#bg[data-slideshow] .gh-hero {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
   gap: clamp(30px, 4vw, 60px);
 }
 
 /* Words: the highlighted part gets a hand-drawn double line under it */
-#bg.gt-hero2 .gt-h1 .hl {
+#bg[data-slideshow] .gt-h1 .hl {
   position: relative;
   display: inline-block;
 }
@@ -4717,19 +4717,19 @@ section.gt-sec.gt-ind--panels .gt-grid--cards > .gt-cell.is-open { flex-grow: 3.
   opacity: 0.45;
   transition-delay: 0.85s;
 }
-#bg.gt-hero2.is-ready .gt-hero2__swoosh path {
+#bg[data-slideshow].is-ready .gt-hero2__swoosh path {
   stroke-dashoffset: 0;
 }
 
 /* Kicker pill: one quiet line */
-#bg.gt-hero2 .gh-hero > .gt-stack > .gt-list:first-child {
+#bg[data-slideshow] .gh-hero > .gt-stack > .gt-list:first-child {
   padding: 8px 18px 8px 12px;
   border: 1px solid rgba(216, 27, 96, 0.12);
   box-shadow: 0 10px 24px -16px rgba(60, 14, 33, 0.35);
 }
 
 /* Trust line: three small facts in a row, divided by hairlines */
-#bg.gt-hero2 .gh-hero .gt-list--inline {
+#bg[data-slideshow] .gh-hero .gt-list--inline {
   display: grid;
   grid-template-columns: repeat(3, auto);
   justify-content: start;
@@ -4738,21 +4738,21 @@ section.gt-sec.gt-ind--panels .gt-grid--cards > .gt-cell.is-open { flex-grow: 3.
   padding-top: 22px;
   border-top: 1px solid rgba(216, 27, 96, 0.14);
 }
-#bg.gt-hero2 .gh-hero .gt-list--inline li {
+#bg[data-slideshow] .gh-hero .gt-list--inline li {
   padding: 0 24px;
   border-left: 1px solid rgba(216, 27, 96, 0.14);
   color: var(--gt-muted);
   font-size: 13.5px;
   line-height: 1.35;
 }
-#bg.gt-hero2 .gh-hero .gt-list--inline li:first-child {
+#bg[data-slideshow] .gh-hero .gt-list--inline li:first-child {
   padding-left: 0;
   border-left: 0;
 }
-#bg.gt-hero2 .gh-hero .gt-list--inline li > span::before {
+#bg[data-slideshow] .gh-hero .gt-list--inline li > span::before {
   display: none;
 }
-#bg.gt-hero2 .gh-hero .gt-list--inline b {
+#bg[data-slideshow] .gh-hero .gt-list--inline b {
   display: block;
   margin-bottom: 2px;
   color: var(--gt-pink);
@@ -4763,7 +4763,7 @@ section.gt-sec.gt-ind--panels .gt-grid--cards > .gt-cell.is-open { flex-grow: 3.
 }
 
 /* Stage: arch on the right, card in front on the left */
-#bg.gt-hero2 .gh-stage {
+#bg[data-slideshow] .gh-stage {
   display: flex;
   align-items: center;
   width: 100%;
@@ -4772,7 +4772,7 @@ section.gt-sec.gt-ind--panels .gt-grid--cards > .gt-cell.is-open { flex-grow: 3.
   margin: 0 0 0 auto;
   padding: 44px 0;
 }
-#bg.gt-hero2 .gh-stage::before {
+#bg[data-slideshow] .gh-stage::before {
   display: none;
 }
 .gt-hero2__arch {
@@ -4790,7 +4790,7 @@ section.gt-sec.gt-ind--panels .gt-grid--cards > .gt-cell.is-open { flex-grow: 3.
   transform: translateY(26px) scale(0.97);
   transition: opacity 0.9s var(--gt-ease), transform 1.1s var(--gt-ease);
 }
-#bg.gt-hero2.is-ready .gt-hero2__arch {
+#bg[data-slideshow].is-ready .gt-hero2__arch {
   opacity: 1;
   transform: none;
 }
@@ -4839,7 +4839,7 @@ section.gt-sec.gt-ind--panels .gt-grid--cards > .gt-cell.is-open { flex-grow: 3.
   width: 22px;
   background: #fff;
 }
-#bg.gt-hero2 .gh-stage .gh-audit {
+#bg[data-slideshow] .gh-stage .gh-audit {
   z-index: 2;
   width: min(100%, 412px);
   max-width: 412px;
@@ -4894,36 +4894,36 @@ section.gt-sec.gt-ind--panels .gt-grid--cards > .gt-cell.is-open { flex-grow: 3.
 }
 
 /* Notes around the arch */
-#bg.gt-hero2 .gh-float {
+#bg[data-slideshow] .gh-float {
   display: flex;
   z-index: 3;
   border: 1px solid rgba(216, 27, 96, 0.08);
 }
-#bg.gt-hero2 .gh-float--c { top: -6px; right: 30%; left: auto; bottom: auto; }
-#bg.gt-hero2 .gh-float--b { top: 50%; right: -26px; left: auto; bottom: auto; }
-#bg.gt-hero2 .gh-float--a { bottom: -8px; left: 34%; top: auto; right: auto; }
+#bg[data-slideshow] .gh-float--c { top: -6px; right: 30%; left: auto; bottom: auto; }
+#bg[data-slideshow] .gh-float--b { top: 50%; right: -26px; left: auto; bottom: auto; }
+#bg[data-slideshow] .gh-float--a { bottom: -8px; left: 34%; top: auto; right: auto; }
 
 /* 1101-1279: a narrower stage */
 @media (max-width: 1279px) and (min-width: 1101px) {
-  #bg.gt-hero2 .gh-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 30px; }
-  #bg.gt-hero2 .gh-stage .gh-audit { width: min(100%, 404px); }
+  #bg[data-slideshow] .gh-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 30px; }
+  #bg[data-slideshow] .gh-stage .gh-audit { width: min(100%, 404px); }
   .gt-hero2__arch { width: min(50%, 290px); }
-  #bg.gt-hero2 .gh-float--b { right: -6px; top: 58%; }
+  #bg[data-slideshow] .gh-float--b { right: -6px; top: 58%; }
   .gt-hero2__badge { width: 96px; height: 96px; right: 0; }
 }
 
 /* Tablets: the words above, the same stage centred below */
 @media (max-width: 1100px) {
-  #bg.gt-hero2 .gh-hero {
+  #bg[data-slideshow] .gh-hero {
     grid-template-columns: minmax(0, 1fr);
   }
-  #bg.gt-hero2 .gh-hero .gt-list--inline {
+  #bg[data-slideshow] .gh-hero .gt-list--inline {
     justify-content: center;
   }
-  #bg.gt-hero2 .gh-hero .gt-list--inline li {
+  #bg[data-slideshow] .gh-hero .gt-list--inline li {
     text-align: center;
   }
-  #bg.gt-hero2 .gh-stage {
+  #bg[data-slideshow] .gh-stage {
     margin: 10px auto 0;
     max-width: 660px;
   }
@@ -4931,32 +4931,32 @@ section.gt-sec.gt-ind--panels .gt-grid--cards > .gt-cell.is-open { flex-grow: 3.
 
 /* Phones: the arch on top, the card rising over its lower half */
 @media (max-width: 680px) {
-  #bg.gt-hero2 {
+  #bg[data-slideshow] {
     padding-top: 28px;
   }
-  #bg.gt-hero2 .gh-hero > .gt-stack > .gt-list:first-child {
+  #bg[data-slideshow] .gh-hero > .gt-stack > .gt-list:first-child {
     padding: 7px 14px 7px 10px;
     font-size: 12px;
     letter-spacing: 0;
   }
-  #bg.gt-hero2 .gh-hero .gt-list--inline {
+  #bg[data-slideshow] .gh-hero .gt-list--inline {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     width: 100%;
     margin-top: 10px;
     padding-top: 18px;
   }
-  #bg.gt-hero2 .gh-hero .gt-list--inline li,
-  #bg.gt-hero2 .gh-hero .gt-list--inline li:first-child {
+  #bg[data-slideshow] .gh-hero .gt-list--inline li,
+  #bg[data-slideshow] .gh-hero .gt-list--inline li:first-child {
     padding: 0 6px;
     font-size: 12.5px;
   }
-  #bg.gt-hero2 .gh-hero .gt-list--inline li:first-child {
+  #bg[data-slideshow] .gh-hero .gt-list--inline li:first-child {
     border-left: 0;
   }
-  #bg.gt-hero2 .gh-hero .gt-list--inline b {
+  #bg[data-slideshow] .gh-hero .gt-list--inline b {
     font-size: 17px;
   }
-  #bg.gt-hero2 .gh-stage {
+  #bg[data-slideshow] .gh-stage {
     display: block;
     min-height: 0;
     margin-top: 6px;
@@ -4977,7 +4977,7 @@ section.gt-sec.gt-ind--panels .gt-grid--cards > .gt-cell.is-open { flex-grow: 3.
     top: 248px;
     bottom: auto;
   }
-  #bg.gt-hero2 .gh-stage .gh-audit {
+  #bg[data-slideshow] .gh-stage .gh-audit {
     width: calc(100% - 20px);
     max-width: none;
     margin: -64px auto 0 !important;
@@ -4992,10 +4992,10 @@ section.gt-sec.gt-ind--panels .gt-grid--cards > .gt-cell.is-open { flex-grow: 3.
     width: 32px;
     height: 32px;
   }
-  #bg.gt-hero2 .gh-float {
+  #bg[data-slideshow] .gh-float {
     display: none;
   }
-  #bg.gt-hero2 .gh-float--c {
+  #bg[data-slideshow] .gh-float--c {
     display: flex;
     top: 176px;
     right: auto;
@@ -7236,7 +7236,7 @@ section.gt-sec.gt-has-crumb { padding-top: 34px; }
 
 /* ============================================ Home hero slider (theme.js .gh-sl): slide 1 is the hero's own words,
    then one slide per service story; the trust facts and the audit card stay put */
-#bg.gt-hero2 .gh-sl { width: 100%; }
+#bg[data-slideshow] .gh-sl { width: 100%; }
 .gh-sl__track { display: grid; }
 .gh-sl__slide {
   grid-area: 1 / 1;
@@ -7258,7 +7258,7 @@ section.gt-sec.gt-has-crumb { padding-top: 34px; }
 @media (prefers-reduced-motion: reduce) { .gh-sl__slide > * { transform: none !important; transition: opacity 0.2s !important; } }
 
 /* slide 1's pill keeps its look inside the slide; the service slides get the same pill in pink */
-.gt-themed #bg.gt-hero2 .gh-sl__slide > .gt-list:first-child,
+.gt-themed #bg[data-slideshow] .gh-sl__slide > .gt-list:first-child,
 .gh-sl__kicker {
   display: inline-flex;
   align-items: center;
@@ -7274,11 +7274,11 @@ section.gt-sec.gt-has-crumb { padding-top: 34px; }
   font-weight: 700;
   letter-spacing: 0.02em;
 }
-.gt-themed #bg.gt-hero2 .gh-sl__slide > .gt-list:first-child li { align-items: center; gap: 8px; }
-.gt-themed #bg.gt-hero2 .gh-sl__slide > .gt-list:first-child svg { width: 13px; height: 13px; }
+.gt-themed #bg[data-slideshow] .gh-sl__slide > .gt-list:first-child li { align-items: center; gap: 8px; }
+.gt-themed #bg[data-slideshow] .gh-sl__slide > .gt-list:first-child svg { width: 13px; height: 13px; }
 .gh-sl__kicker { color: #b0164f; }
 .gh-sl__kicker::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #d81b60; box-shadow: 0 0 0 4px rgba(216, 27, 96, 0.14); }
-.gt-themed #bg.gt-hero2 .gh-sl__title { margin: 0; font-size: clamp(32px, 4vw, 54px); line-height: 1.1; }
+.gt-themed #bg[data-slideshow] .gh-sl__title { margin: 0; font-size: clamp(32px, 4vw, 54px); line-height: 1.1; }
 
 /* controls */
 .gh-sl__nav { display: flex; align-items: center; gap: 14px; margin-top: 30px; }
@@ -7331,6 +7331,14 @@ section.gt-sec.gt-has-crumb { padding-top: 34px; }
   .gh-sl__slide .gt-actions { justify-content: center; }
   .gh-sl__nav { justify-content: center; }
 }
+/* Before theme.js builds the slider, the hero already has its final size (no layout shift when it does):
+   the first list sits at the top, and the room of the slider controls (height + margin) is kept below */
+#bg[data-slideshow] .gh-hero > .gt-stack:not(:has(> .gh-sl)) > .gt-list:first-child { margin-top: 0; }
+#bg[data-slideshow] .gh-hero > .gt-stack:not(:has(> .gh-sl)) > .gt-actions { margin-bottom: 72px; }
+@media (max-width: 680px) {
+  #bg[data-slideshow] .gh-hero > .gt-stack:not(:has(> .gh-sl)) > .gt-actions { margin-bottom: 62px; align-self: stretch; }
+  #bg[data-slideshow] .gh-hero > .gt-stack:not(:has(> .gh-sl)) > .gt-list:first-child { align-self: stretch; justify-content: center; }
+}
 @media (max-width: 680px) {
   .gh-sl__slide .gt-actions { align-self: stretch; }
   .gh-sl__nav { margin-top: 22px; gap: 10px; }
@@ -7340,9 +7348,9 @@ section.gt-sec.gt-has-crumb { padding-top: 34px; }
 
 /* Hero slider, photo mode: the photo fills the whole hero and changes with each slide (slow zoom); a white fade from
    the left keeps the words clean, the photo shows fully on the right behind the audit card */
-#bg.gt-hero2.gh-bgmode { position: relative; overflow: hidden; isolation: isolate; background: #fff; }
-#bg.gh-bgmode .gt-hero2__arch, #bg.gh-bgmode .gh-stage::before { display: none !important; }
-#bg.gh-bgmode > .gt-wrap { position: relative; z-index: 1; }
+#bg[data-slideshow][data-slideshow] { position: relative; overflow: hidden; isolation: isolate; background: #fff; }
+#bg[data-slideshow] .gt-hero2__arch, #bg[data-slideshow] .gh-stage::before { display: none !important; }
+#bg[data-slideshow] > .gt-wrap { position: relative; z-index: 1; }
 .gh-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
 .gh-bg .slideshow__slide {
   position: absolute;
@@ -7362,6 +7370,9 @@ section.gt-sec.gt-has-crumb { padding-top: 34px; }
     linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, 0.94) 34%, rgba(255, 255, 255, 0.7) 48%, rgba(255, 255, 255, 0.12) 66%, rgba(255, 255, 255, 0) 80%),
     linear-gradient(0deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 22%);
 }
+/* the first photo, put in the page by the server so it paints before any script runs */
+.gh-bg--early img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 70% 40%; }
+@media (max-width: 980px) { .gh-bg--early img { object-position: 50% 70%; } }
 @media (prefers-reduced-motion: reduce) { .gh-bg .slideshow__slide, .gh-bg .slideshow__slide.is-on { transform: none; transition: opacity 0.4s; } }
 @media (max-width: 980px) {
   /* stacked: the words sit on white at the top, the photo shows behind the audit card below */
@@ -7372,14 +7383,14 @@ section.gt-sec.gt-has-crumb { padding-top: 34px; }
 }
 @media (max-width: 980px) {
   /* no arch above the card in photo mode: the card simply follows the trust facts, the photo shows around it */
-  #bg.gh-bgmode .gh-stage { margin-top: 34px; padding-top: 30px; }
-  #bg.gh-bgmode .gh-stage .gh-audit { margin: 0 auto !important; }
-  #bg.gh-bgmode .gt-hero2__badge { top: -4px; right: 4px; z-index: 3; }
+  #bg[data-slideshow] .gh-stage { margin-top: 34px; padding-top: 30px; }
+  #bg[data-slideshow] .gh-stage .gh-audit { margin: 0 auto !important; }
+  #bg[data-slideshow] .gt-hero2__badge { top: -4px; right: 4px; z-index: 3; }
 }
 @media (max-width: 680px) {
-  #bg.gh-bgmode .gh-float { display: none !important; }
-  #bg.gh-bgmode .gh-stage { padding-top: 48px; }
-  #bg.gh-bgmode .gt-hero2__badge { top: 0; right: 0; width: 76px; height: 76px; }
+  #bg[data-slideshow] .gh-float { display: none !important; }
+  #bg[data-slideshow] .gh-stage { padding-top: 48px; }
+  #bg[data-slideshow] .gt-hero2__badge { top: 0; right: 0; width: 76px; height: 76px; }
 }
 
 /* ============================================ Service steps in the home "How it works" layout (theme.js .gt-svs) */
