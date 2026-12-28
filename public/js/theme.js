@@ -79,10 +79,14 @@
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { if (e.isIntersecting) show(e.target); });
   }, { threshold: 0.1 });
-  items.forEach(function (it) {
+  // All positions are read first, then the classes are written: reading after each write made the browser
+  // lay the page out again for every block
+  var vh = window.innerHeight;
+  var below = items.map(function (it) { return it[0].getBoundingClientRect().top >= vh; });
+  items.forEach(function (it, i) {
     var el = it[0];
     // Already on screen: no animation, nothing hidden
-    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    if (!below[i]) return;
     el.classList.add('gt-reveal');
     if (it[1]) el.style.setProperty('--gt-d', it[1] + 's');
     waiting.push(el);
@@ -1253,18 +1257,11 @@
   })();
 
   // ----- How it works: on wide screens the section pins and the five steps travel sideways with the scroll;
-  // a line fills and each big number fills in as it passes. Narrow screens: a numbered column with the same line. -----
+  // a line fills and each card lights up as it passes (no step numbers). Narrow screens: a column with the same line. -----
   $all('.gt-sec--steps').forEach(function (sec) {
     var grid = sec.querySelector('.gt-grid--cards');
     if (!grid) return;
     var steps = $all(':scope > .gt-cell', grid);
-    steps.forEach(function (s, i) {
-      var n = document.createElement('span');
-      n.className = 'gt-hs__n';
-      n.setAttribute('aria-hidden', 'true');
-      n.textContent = pad(i + 1);
-      s.insertBefore(n, s.firstChild);
-    });
     var line = document.createElement('span');
     line.className = 'gt-steps__line';
     line.setAttribute('aria-hidden', 'true');

@@ -3661,7 +3661,7 @@ section.gt-sec.gt-mq--on .gt-grid--cards > .gt-cell .gt-btn:hover { transform: t
 section.gt-sec.gt-hs--on .gt-grid--cards > .gt-cell {
   flex: none;
   width: 380px;
-  min-height: 300px;
+  min-height: 0;
   gap: 14px;
   padding: 30px 32px;
   border-radius: 26px;
@@ -3671,7 +3671,7 @@ section.gt-sec.gt-hs--on .gt-grid--cards > .gt-cell {
 section.gt-sec.gt-hs--on .gt-grid--cards > .gt-cell.is-lit { background: #1c1417; border-color: #1c1417; color: #fff; }
 .gt-hs--on .gt-cell.is-lit .gt-ibox__t { color: #fff !important; }
 .gt-hs--on .gt-cell.is-lit .gt-ibox__d { color: rgba(255, 255, 255, 0.8); }
-.gt-hs--on .gt-cell > .gt-raw:has(.badge) { display: none; }
+.gt-sec--steps .gt-cell > .gt-raw:has(.badge) { display: none; } /* no step numbers, on any screen */
 .gt-hs--on .gt-hs__n {
   display: block;
   font-family: var(--gt-serif);
