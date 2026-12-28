@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Models\Page;
+use App\Models\PageSection;
 use App\Models\SchemaBlock;
 use App\Models\Setting;
 use App\Services\Activity;
@@ -209,6 +210,35 @@ class SiteFixes
                     Activity::log('section.update', $section, ['text' => $find], ['text' => $replace], ltrim($path, '/').'#'.$section->key);
                     $changed = true;
                 }
+            }
+        }
+        if ($changed) {
+            ContentVersion::bump();
+        }
+    }
+
+    /**
+     * Free audit links without query strings: /get-a-free-audit/?goal=More%20bookings becomes
+     * /get-a-free-audit/#more-bookings and ?site=none becomes #no-website (read by js/pages/get-a-free-audit.js).
+     * SEO tools flag parameter URLs as unfriendly, and each one was crawled as a separate page.
+     */
+    public static function friendlyAuditLinks(): void
+    {
+        $changed = false;
+        foreach (PageSection::where('content', 'like', '%free-audit%')->get() as $section) {
+            $html = (string) $section->html();
+            $new = preg_replace_callback(
+                '#(/get-a-free-audit/)\?(goal=([^"\'&\#\s<>]+)|site=none)(?=["\'])#',
+                fn ($m) => $m[1].'#'.($m[2] === 'site=none'
+                    ? 'no-website'
+                    : trim(preg_replace('/[^a-z0-9]+/', '-', strtolower(rawurldecode($m[3]))), '-')),
+                $html
+            ) ?? $html;
+            if ($new !== $html) {
+                $section->saveRevision('before friendly free audit links');
+                $section->update(['content' => array_merge($section->content, ['html' => $new])]);
+                Activity::log('section.update', $section, ['text' => '/get-a-free-audit/?goal=…'], ['text' => '/get-a-free-audit/#…'], 'free audit links');
+                $changed = true;
             }
         }
         if ($changed) {

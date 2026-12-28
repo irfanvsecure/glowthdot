@@ -23,7 +23,7 @@
 			<p class="gt-footer__title">Contact Us</p>
 			<ul>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span><small>Phone Number</small><a href="tel:{{ setting('phone') }}">{{ setting('phone') }}</a></span></li>
-				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm8 7.2L4.8 7v10.2h14.4V7z"/></svg><span><small>Email</small><a href="mailto:{{ strtolower(setting('email')) }}">{{ strtolower(setting('email')) }}</a></span></li>
+				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm8 7.2L4.8 7v10.2h14.4V7z"/></svg><span><small>Email</small>@php($mail = implode('', array_map(fn ($c) => '&#'.ord($c).';', str_split(strtolower((string) setting('email'))))))<a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;{!! $mail !!}">{!! $mail !!}</a></span></li>
 				<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span><small>Office</small>{{ setting('address') }}</span></li>
 			</ul>
 		</div>

@@ -276,16 +276,19 @@ document.getElementById('redoBtn').addEventListener('click',()=>{
 
 // -------------------------
 // ARRIVING FROM THE HOME PAGE
-// ?goal=... (problem picker) picks the step 3 answer, ?site=... (hero card) answers step 1
+// #more-bookings etc. (problem picker links) picks the step 3 answer, #no-website skips step 1,
+// ?site=... (hero card form) answers step 1. ?goal=... is still read for links shared before.
 // -------------------------
 
 const params = new URLSearchParams(location.search);
-const goal = params.get('goal');
+const slug = v => v.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const hash = slug(decodeURIComponent(location.hash.slice(1)));
+const goal = params.get('goal') || hash;
 if(goal){
-    const chip = [...document.querySelectorAll('#goalChips .chip')].find(c => c.dataset.v === goal);
+    const chip = [...document.querySelectorAll('#goalChips .chip')].find(c => c.dataset.v === goal || slug(c.dataset.v) === slug(goal));
     if(chip) chip.click();
 }
-const fromHero = params.get('site');
+const fromHero = hash === 'no-website' ? 'none' : params.get('site');
 if(fromHero !== null){
     const site = fromHero.trim().slice(0, 200);
     if(site === 'none'){

@@ -88,6 +88,25 @@ class PageSpeedTest extends TestCase
         $this->assertStringNotContainsString('googletagmanager', $this->get('/')->getContent());
     }
 
+    public function test_free_audit_links_have_no_query_strings(): void
+    {
+        \App\Support\SiteFixes::friendlyAuditLinks();
+        $html = $this->get('/')->assertOk()->getContent();
+        $this->assertDoesNotMatchRegularExpression('#href="/get-a-free-audit/\?#', $html);
+        $this->assertStringContainsString('href="/get-a-free-audit/#more-bookings"', $html);
+        $this->assertStringContainsString('href="/get-a-free-audit/#no-website"', $html);
+    }
+
+    public function test_footer_email_and_tag_manager_frame_are_not_plain(): void
+    {
+        \App\Support\Settings::set('gtm_id', 'GTM-TEST123');
+        \App\Support\ContentVersion::bump();
+        $html = $this->get('/')->assertOk()->getContent();
+        $this->assertStringNotContainsString(strtolower((string) setting('email')), $html);
+        $this->assertStringContainsString('&#109;&#97;&#105;&#108;&#116;&#111;&#58;', $html);
+        $this->assertStringNotContainsString('style="display:none', $html);
+    }
+
     public function test_hero_image_and_fonts_are_requested_early(): void
     {
         $head = $this->pageHead('/');

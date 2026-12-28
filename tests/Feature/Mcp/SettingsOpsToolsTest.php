@@ -24,7 +24,7 @@ class SettingsOpsToolsTest extends TestCase
         ]]);
         $html = $this->get('/about-us/')->getContent();
         $this->assertStringContainsString('href="tel:+971501112233"', $html);
-        $this->assertStringContainsString('mailto:hello@glowthdot.com', $html);
+        $this->assertStringContainsString('mailto:hello@glowthdot.com', html_entity_decode($html)); // written as entities (email privacy)
         $this->assertStringContainsString('href="https://wa.me/971501112233"', $html);
         $this->assertStringContainsString('href="/contact-us/"><span>Book a Call</span></a>', $html);
         $this->assertSame(1, substr_count($html, '>Pricing</a>')); // one menu, for desktop and phones
