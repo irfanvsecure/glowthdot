@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 @php($gtm = preg_match('/^GTM-[A-Z0-9]{4,12}$/', (string) setting('gtm_id')) ? setting('gtm_id') : null)
 @if ($gtm)
-{{-- Google Tag Manager (container ID: setting gtm_id) --}}
+{{-- Google Tag Manager (container ID: setting gtm_id). Its 180 KB script loads once the page has loaded, so it does not hold up the first paint --}}
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','{{ $gtm }}');</script>
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});function g(){var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}if(d.readyState==='complete')g();else w.addEventListener('load',function(){setTimeout(g,0);});})(window,document,'script','dataLayer','{{ $gtm }}');</script>
 @endif
 @php($themed = ($assets['theme'] ?? null) === 'gt')
-<link rel="preload" href="/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/playfair-latin-core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/lato-400-latin-core.woff2" as="font" type="font/woff2" crossorigin>
 @if (setting('google_site_verification'))
 <meta name="google-site-verification" content="{{ setting('google_site_verification') }}">
 @endif
